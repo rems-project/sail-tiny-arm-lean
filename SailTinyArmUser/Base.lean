@@ -8,6 +8,13 @@ set_option maxRecDepth 1_000_000
 set_option linter.unusedVariables false
 set_option match.ignoreUnusedAlts true
 
+-- https://github.com/leanprover/lean4/issues/13858
+-- https://github.com/leanprover/lean4/issues/15685
+set_option backward.do.legacy true
+
+-- https://github.com/leanprover/lean4/issues/15661
+set_option cleanup.letToHave false
+
 open Sail
 open Sail.ArchSem
 
@@ -89,7 +96,7 @@ def ext_bits_forwards (arg_ : extend_type) : (BitVec 3) :=
   | .SXTX => 0b111#3
 
 def ext_bits_backwards (arg_ : (BitVec 3)) : extend_type :=
-  match arg_ with
+  match (arg_ : BitVec 3) with
   | 0b000 => UXTB
   | 0b001 => UXTH
   | 0b010 => UXTW
@@ -111,7 +118,7 @@ def ext_bits_forwards_matches (arg_ : extend_type) : Bool :=
   | .SXTX => true
 
 def ext_bits_backwards_matches (arg_ : (BitVec 3)) : Bool :=
-  match arg_ with
+  match (arg_ : BitVec 3) with
   | 0b000 => true
   | 0b001 => true
   | 0b010 => true
@@ -159,7 +166,7 @@ def shift_bits_forwards (arg_ : shift_type) : (BitVec 2) :=
   | .shift_ROR => 0b11#2
 
 def shift_bits_backwards (arg_ : (BitVec 2)) : shift_type :=
-  match arg_ with
+  match (arg_ : BitVec 2) with
   | 0b00 => shift_LSL
   | 0b01 => shift_LSR
   | 0b10 => shift_ASR
@@ -173,7 +180,7 @@ def shift_bits_forwards_matches (arg_ : shift_type) : Bool :=
   | .shift_ROR => true
 
 def shift_bits_backwards_matches (arg_ : (BitVec 2)) : Bool :=
-  match arg_ with
+  match (arg_ : BitVec 2) with
   | 0b00 => true
   | 0b01 => true
   | 0b10 => true

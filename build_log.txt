@@ -1,22 +1,64 @@
-✔ [6/27] Built Sail.Common (1.4s)
-✔ [7/27] Built Sail.ArchSem (1.9s)
-✔ [8/27] Built Sail.ConcurrencyInterfaceV1 (2.4s)
-✔ [9/27] Built Sail.ArchSemSequential (1.2s)
-✔ [10/27] Built Sail.Sail (1.5s)
-✔ [11/27] Built Sail (869ms)
-✔ [12/27] Built SailTinyArmUser.Defs (6.2s)
-✔ [13/27] Built SailTinyArmUser.SpecializationArchSem (934ms)
-✔ [14/27] Built SailTinyArmUser.FakeReal (870ms)
-✔ [15/27] Built SailTinyArmUser.SailTinyArmUser (1.2s)
-✔ [16/27] Built SailTinyArmUser.ReadWriteV2 (1.2s)
-✔ [17/27] Built SailTinyArmUser.Translation (1.2s)
-✔ [18/27] Built SailTinyArmUser.Prelude (1.3s)
-✔ [19/27] Built SailTinyArmUser.Flow (829ms)
-✔ [20/27] Built SailTinyArmUser.Vector (932ms)
-✔ [21/27] Built SailTinyArmUser.Registers (1.0s)
-✔ [22/27] Built SailTinyArmUser.Interface (1.0s)
-✔ [23/27] Built SailTinyArmUser.Base (1.3s)
-✔ [24/27] Built SailTinyArmUser.InstrsUser (2.1s)
-✔ [25/27] Built SailTinyArmUser.TinyArm (1.6s)
-✔ [26/27] Built SailTinyArmUser (958ms)
+✔ [3/27] Built Sail.IntRange (978ms)
+✔ [4/27] Built Sail.Attr (1.1s)
+✔ [5/27] Built Sail.BitVec (1.9s)
+✔ [6/27] Built Sail.Common (1.3s)
+✔ [7/27] Built Sail.ArchSem (1.7s)
+✔ [8/27] Built Sail.ConcurrencyInterfaceV1 (2.1s)
+✔ [9/27] Built Sail.ArchSemSequential (1.1s)
+✔ [10/27] Built Sail.Sail (1.4s)
+✔ [11/27] Built Sail (804ms)
+⚠ [12/27] Built SailTinyArmUser.Defs (5.0s)
+warning: SailTinyArmUser/Defs.lean:355:7: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+✔ [13/27] Built SailTinyArmUser.FakeReal (868ms)
+✔ [14/27] Built SailTinyArmUser.SpecializationArchSem (933ms)
+⚠ [15/27] Built SailTinyArmUser.SailTinyArmUser (1.2s)
+warning: SailTinyArmUser/SailTinyArmUser.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [16/27] Built SailTinyArmUser.ReadWriteV2 (1.2s)
+warning: SailTinyArmUser/ReadWriteV2.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [17/27] Built SailTinyArmUser.Translation (1.2s)
+warning: SailTinyArmUser/Translation.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [18/27] Built SailTinyArmUser.Prelude (1.3s)
+warning: SailTinyArmUser/Prelude.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [19/27] Built SailTinyArmUser.Flow (844ms)
+warning: SailTinyArmUser/Flow.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [20/27] Built SailTinyArmUser.Vector (920ms)
+warning: SailTinyArmUser/Vector.lean:28:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [21/27] Built SailTinyArmUser.Registers (995ms)
+warning: SailTinyArmUser/Registers.lean:28:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [22/27] Built SailTinyArmUser.Interface (981ms)
+warning: SailTinyArmUser/Interface.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [23/27] Built SailTinyArmUser.Base (1.2s)
+warning: SailTinyArmUser/Base.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [24/27] Built SailTinyArmUser.InstrsUser (1.9s)
+warning: SailTinyArmUser/InstrsUser.lean:35:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [25/27] Built SailTinyArmUser.TinyArm (1.5s)
+warning: SailTinyArmUser/TinyArm.lean:33:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [26/27] Built SailTinyArmUser (964ms)
+warning: SailTinyArmUser.lean:28:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
 Build completed successfully (27 jobs).

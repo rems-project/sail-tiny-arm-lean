@@ -8,6 +8,13 @@ set_option maxRecDepth 1_000_000
 set_option linter.unusedVariables false
 set_option match.ignoreUnusedAlts true
 
+-- https://github.com/leanprover/lean4/issues/13858
+-- https://github.com/leanprover/lean4/issues/15685
+set_option backward.do.legacy true
+
+-- https://github.com/leanprover/lean4/issues/15661
+set_option cleanup.letToHave false
+
 open Sail
 open Sail.ArchSem
 
@@ -86,9 +93,10 @@ def base_AccessDescriptor (acctype : AccessType) : AccessDescriptor :=
     a32lsmd := false
     tagchecked := false
     tagaccess := false
-    mpam := { mpam_sp := PIdSpace_NonSecure
-              partid := 0x0000#16
-              pmg := 0x00#8 } }
+    mpam := 
+      { mpam_sp := PIdSpace_NonSecure
+        partid := 0x0000#16
+        pmg := 0x00#8 } }
 
 /-- Type quantifiers: k_ex21919_ : Bool, k_ex21918_ : Bool -/
 def create_writeAccessDescriptor (release : Bool) (exclusive : Bool) : AccessDescriptor :=

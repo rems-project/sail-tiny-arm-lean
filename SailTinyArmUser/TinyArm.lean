@@ -10,6 +10,13 @@ set_option maxRecDepth 1_000_000
 set_option linter.unusedVariables false
 set_option match.ignoreUnusedAlts true
 
+-- https://github.com/leanprover/lean4/issues/13858
+-- https://github.com/leanprover/lean4/issues/15685
+set_option backward.do.legacy true
+
+-- https://github.com/leanprover/lean4/issues/15661
+set_option cleanup.letToHave false
+
 open Sail
 open Sail.ArchSem
 
@@ -171,7 +178,7 @@ def decode (v__0 : (BitVec 32)) : SailM ast := do
                                     then (fail "Instruction not supported by design: SWP variants")
                                     else (fail "RCW instruction usupported"))
                                 else
-                                  (match opc with
+                                  (match (opc : BitVec 3) with
                                   | 0b000 => (pure MemAtomicOp_ADD)
                                   | 0b001 => (pure MemAtomicOp_BIC)
                                   | 0b010 => (pure MemAtomicOp_EOR)
@@ -271,7 +278,7 @@ def decode (v__0 : (BitVec 32)) : SailM ast := do
                                                       immr 5) == 0#1)) "32bit xBFM has masks larger than 32 bits"
                                               else (pure ())
                                               let signd ← (( do
-                                                match opc with
+                                                match (opc : BitVec 2) with
                                                 | 0b00 => (pure true)
                                                 | 0b10 => (pure false)
                                                 | _ => (fail "xBFM opc has unsupported value") ) :

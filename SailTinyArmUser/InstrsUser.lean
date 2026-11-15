@@ -12,6 +12,13 @@ set_option maxRecDepth 1_000_000
 set_option linter.unusedVariables false
 set_option match.ignoreUnusedAlts true
 
+-- https://github.com/leanprover/lean4/issues/13858
+-- https://github.com/leanprover/lean4/issues/15685
+set_option backward.do.legacy true
+
+-- https://github.com/leanprover/lean4/issues/15661
+set_option cleanup.letToHave false
+
 open Sail
 open Sail.ArchSem
 
@@ -68,7 +75,7 @@ def decodeLoadStoreRegister (size : (BitVec 2)) (opc : (BitVec 2)) (Rm : (BitVec
   then (fail "Sub-word extend in Load/Store")
   else (pure ())
   let offset := (OperandRegExt (m, (ext_bits_backwards option_v), shift))
-  match opc with
+  match (opc : BitVec 2) with
   | 0b01 => (pure (Load (size, t, n, offset, false, false, false)))
   | 0b00 => (pure (Store (size, t, n, offset, false, none)))
   | _ => (fail "Sign-extend loads are not supported")
@@ -79,7 +86,7 @@ def decodeLoadStoreImmediate (size : (BitVec 2)) (opc : (BitVec 2)) (imm12 : (Bi
   let n : reg_index := (BitVec.toNatInt Rn)
   let imm := ((Sail.BitVec.zeroExtend imm12 64) <<< size)
   let offset := (OperandImm imm)
-  match opc with
+  match (opc : BitVec 2) with
   | 0b01 => (pure (Load (size, t, n, offset, false, false, false)))
   | 0b00 => (pure (Store (size, t, n, offset, false, none)))
   | _ => (fail "Sign-extend loads are not supported")
@@ -95,7 +102,7 @@ def check_load_store_alignment (size : Nat) (addr : (BitVec 64)) : SailM Unit :=
   else (pure ())
 
 def decode_bitwise_op (opc : (BitVec 2)) : bitwise_op :=
-  match opc with
+  match (opc : BitVec 2) with
   | 0b00 => And
   | 0b10 => Eor
   | 0b01 => Or
@@ -137,13 +144,13 @@ def decodeAddSubImm (sf : (BitVec 1)) (op : (BitVec 1)) (S : (BitVec 1)) (sh : (
 /-- Type quantifiers: k_ex21951_ : Bool -/
 def decodeDataBarrier (CRm : (BitVec 4)) (is_sync : Bool) : SailM ast := do
   let domain : MBReqDomain :=
-    match (Sail.BitVec.extractLsb CRm 3 2) with
+    match ((Sail.BitVec.extractLsb CRm 3 2) : BitVec 2) with
     | 0b11 => MBReqDomain_FullSystem
     | 0b10 => MBReqDomain_InnerShareable
     | 0b01 => MBReqDomain_Nonshareable
     | _ => MBReqDomain_OuterShareable
   let types ← (( do
-    match (Sail.BitVec.extractLsb CRm 1 0) with
+    match ((Sail.BitVec.extractLsb CRm 1 0) : BitVec 2) with
     | 0b01 => (pure MBReqTypes_Reads)
     | 0b10 => (pure MBReqTypes_Writes)
     | 0b11 => (pure MBReqTypes_All)
@@ -185,7 +192,7 @@ def cond_bits_forwards (arg_ : cond) : (BitVec 4) :=
   | .NV => 0b1111#4
 
 def cond_bits_backwards (arg_ : (BitVec 4)) : cond :=
-  match arg_ with
+  match (arg_ : BitVec 4) with
   | 0b0000 => EQ
   | 0b0001 => NE
   | 0b0010 => CS
@@ -223,7 +230,7 @@ def cond_bits_forwards_matches (arg_ : cond) : Bool :=
   | .NV => true
 
 def cond_bits_backwards_matches (arg_ : (BitVec 4)) : Bool :=
-  match arg_ with
+  match (arg_ : BitVec 4) with
   | 0b0000 => true
   | 0b0001 => true
   | 0b0010 => true
@@ -291,9 +298,9 @@ def execute_Store (size : Nat) (t : Nat) (n : Nat) (offset : operand) (release :
             (wX s (Sail.BitVec.zeroExtend 0#1 64))
             (pure true))
         else
-          SailME.throw (← do
+          SailME.throw (← (do
               writeReg _PC (BitVec.addInt (← readReg _PC) 4)
-              (wX s (Sail.BitVec.zeroExtend 1#1 64)))) ) : SailME Unit Bool )
+              (wX s (Sail.BitVec.zeroExtend 1#1 64))))) ) : SailME Unit Bool )
   let accdesc := (create_writeAccessDescriptor release exclusive)
   let base ← do
     if ((n == 31) : Bool)
