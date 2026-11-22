@@ -204,11 +204,12 @@ def decode (v__0 : (BitVec 32)) : SailM ast := do
                                   let Rm : (BitVec 5) := (Sail.BitVec.extractLsb v__0 20 16)
                                   let Rd : (BitVec 5) := (Sail.BitVec.extractLsb v__0 4 0)
                                   let op := (decode_bitwise_op opc)
-                                  if (((sf == 0#1) && ((BitVec.access imm6 5) == 1#1)) : Bool)
-                                  then
-                                    (fail
-                                      "bitwise_op: shift by more than 31 bits on 32 bit operation")
-                                  else (pure ())
+                                  let _ ← (( do
+                                    if (((sf == 0#1) && ((BitVec.access imm6 5) == 1#1)) : Bool)
+                                    then
+                                      (fail
+                                        "bitwise_op: shift by more than 31 bits on 32 bit operation")
+                                    else (pure ()) ) : SailM Unit )
                                   let operand :=
                                     (OperandRegShift
                                       ((BitVec.toNatInt Rm), (shift_bits_backwards shift), (BitVec.toNatInt
@@ -228,9 +229,10 @@ def decode (v__0 : (BitVec 32)) : SailM ast := do
                                       let Rn : (BitVec 5) := (Sail.BitVec.extractLsb v__0 9 5)
                                       let Rd : (BitVec 5) := (Sail.BitVec.extractLsb v__0 4 0)
                                       let op := (decode_bitwise_op opc)
-                                      if (((N == 1#1) && (sf == 0#1)) : Bool)
-                                      then (fail "64 bit mask in 32 bit bitwise operation")
-                                      else (pure ())
+                                      let _ ← (( do
+                                        if (((N == 1#1) && (sf == 0#1)) : Bool)
+                                        then (fail "64 bit mask in 32 bit bitwise operation")
+                                        else (pure ()) ) : SailM Unit )
                                       let (mask, _) ← do (decode_bitmask N imms immr true)
                                       (pure (BitwiseLogic
                                           (sf, op, (BitVec.toNatInt Rd), (BitVec.toNatInt Rn), (OperandImm
@@ -246,11 +248,12 @@ def decode (v__0 : (BitVec 32)) : SailM ast := do
                                           let hw : (BitVec 2) := (Sail.BitVec.extractLsb v__0 22 21)
                                           let Rd : (BitVec 5) := (Sail.BitVec.extractLsb v__0 4 0)
                                           let d : reg_index := (BitVec.toNatInt Rd)
-                                          if (((sf == 0#1) && ((BitVec.access hw 1) == 1#1)) : Bool)
-                                          then
-                                            (fail
-                                              "MOVZ: writing the top 32 bits in a 32 bit operation")
-                                          else (pure ())
+                                          let _ ← (( do
+                                            if (((sf == 0#1) && ((BitVec.access hw 1) == 1#1)) : Bool)
+                                            then
+                                              (fail
+                                                "MOVZ: writing the top 32 bits in a 32 bit operation")
+                                            else (pure ()) ) : SailM Unit )
                                           (pure (Movz (sf, d, imm16, (BitVec.toNatInt hw)))))
                                       else
                                         (do
@@ -272,11 +275,12 @@ def decode (v__0 : (BitVec 32)) : SailM ast := do
                                               let d : reg_index := (BitVec.toNatInt Rd)
                                               let n : reg_index := (BitVec.toNatInt Rn)
                                               sail_assert (sf == N) "xBFM mask sizes doesn't match operation size"
-                                              if ((sf == 0#1) : Bool)
-                                              then
-                                                sail_assert (((BitVec.access imms 5) == 0#1) && ((BitVec.access
-                                                      immr 5) == 0#1)) "32bit xBFM has masks larger than 32 bits"
-                                              else (pure ())
+                                              let _ ← (( do
+                                                if ((sf == 0#1) : Bool)
+                                                then
+                                                  sail_assert (((BitVec.access imms 5) == 0#1) && ((BitVec.access
+                                                        immr 5) == 0#1)) "32bit xBFM has masks larger than 32 bits"
+                                                else (pure ()) ) : SailM Unit )
                                               let signd ← (( do
                                                 match (opc : BitVec 2) with
                                                 | 0b00 => (pure true)

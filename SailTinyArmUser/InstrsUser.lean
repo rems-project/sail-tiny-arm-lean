@@ -71,9 +71,10 @@ def decodeLoadStoreRegister (size : (BitVec 2)) (opc : (BitVec 2)) (Rm : (BitVec
     if ((S == 1#1) : Bool)
     then size
     else 0
-  if (((BitVec.access option_v 1) == 0#1) : Bool)
-  then (fail "Sub-word extend in Load/Store")
-  else (pure ())
+  let _ ← (( do
+    if (((BitVec.access option_v 1) == 0#1) : Bool)
+    then (fail "Sub-word extend in Load/Store")
+    else (pure ()) ) : SailM Unit )
   let offset := (OperandRegExt (m, (ext_bits_backwards option_v), shift))
   match (opc : BitVec 2) with
   | 0b01 => (pure (Load (size, t, n, offset, false, false, false)))
@@ -122,12 +123,14 @@ def decodeAddSubExt (sf : (BitVec 1)) (op : (BitVec 1)) (S : (BitVec 1)) (option
 def decodeAddSubShift (sf : (BitVec 1)) (op : (BitVec 1)) (S : (BitVec 1)) (shift : (BitVec 2)) (imm6 : (BitVec 6)) (Rm : (BitVec 5)) (Rn : (BitVec 5)) (Rd : (BitVec 5)) : SailM ast := do
   let d : reg_index := (BitVec.toNatInt Rd)
   let n : reg_index := (BitVec.toNatInt Rn)
-  if ((shift == 0b11#2) : Bool)
-  then (fail "ADD/SUB doesn't support ROR")
-  else (pure ())
-  if (((sf == 0#1) && ((BitVec.access imm6 5) == 1#1)) : Bool)
-  then (fail "ADD/SUB: shift by more than 31 bits on 32 bit operation")
-  else (pure ())
+  let _ ← (( do
+    if ((shift == 0b11#2) : Bool)
+    then (fail "ADD/SUB doesn't support ROR")
+    else (pure ()) ) : SailM Unit )
+  let _ ← (( do
+    if (((sf == 0#1) && ((BitVec.access imm6 5) == 1#1)) : Bool)
+    then (fail "ADD/SUB: shift by more than 31 bits on 32 bit operation")
+    else (pure ()) ) : SailM Unit )
   let operand :=
     (OperandRegShift ((BitVec.toNatInt Rm), (shift_bits_backwards shift), (BitVec.toNatInt imm6)))
   (pure (AddSub (sf, op, S, d, n, operand)))
@@ -432,9 +435,10 @@ def execute_BitwiseLogic (sf : (BitVec 1)) (op : bitwise_op) (d : Nat) (n : Nat)
       (if (setflags : Bool)
       then (pure false)
       else (pure true)) ) : SailM Bool )
-  if ((use_sp && (d == 31)) : Bool)
-  then (wSPS size result)
-  else (wXS d size result)
+  let _ ← (( do
+    if ((use_sp && (d == 31)) : Bool)
+    then (wSPS size result)
+    else (wXS d size result) ) : SailM Unit )
   if (setflags : Bool)
   then
     (do
@@ -522,9 +526,10 @@ def execute_AddSub (sf : (BitVec 1)) (op : (BitVec 1)) (S : (BitVec 1)) (d : Nat
     if (addition : Bool)
     then (op1 + op2)
     else (op1 - op2)
-  if ((use_sp && ((S == 0#1) && (d == 31))) : Bool)
-  then (wSPS size result)
-  else (wXS d size result)
+  let _ ← (( do
+    if ((use_sp && ((S == 0#1) && (d == 31))) : Bool)
+    then (wSPS size result)
+    else (wXS d size result) ) : SailM Unit )
   if ((S == 1#1) : Bool)
   then
     (do
