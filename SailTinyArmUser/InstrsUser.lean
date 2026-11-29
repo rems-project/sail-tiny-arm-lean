@@ -545,9 +545,9 @@ def execute_AddSub (sf : (BitVec 1)) (op : (BitVec 1)) (S : (BitVec 1)) (d : Nat
           then 1#1
           else 0#1)
         else
-          (if (((BitVec.toNatInt op1) ≥b (BitVec.toNatInt op2)) : Bool)
-          then 1#1
-          else 0#1)
+        (if (((BitVec.toNatInt op1) ≥b (BitVec.toNatInt op2)) : Bool)
+        then 1#1
+        else 0#1)
       let s1 := (BitVec.access op1 (size -i 1))
       let s2 :=
         if (addition : Bool)
