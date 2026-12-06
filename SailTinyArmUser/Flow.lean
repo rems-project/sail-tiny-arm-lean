@@ -58,7 +58,7 @@ open CacheOp
 open Barrier
 open AccessType
 
-/-- Type quantifiers: k_ex21277_ : Bool, k_ex21276_ : Bool -/
+/-- Type quantifiers: k_ex21269_ : Bool, k_ex21268_ : Bool -/
 def neq_bool (x : Bool) (y : Bool) : Bool :=
   (! (x == y))
 
