@@ -42,19 +42,19 @@ Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
 warning: SailTinyArmUser/Translation.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
-⚠ [25/33] Built SailTinyArmUser.Flow (901ms)
+⚠ [25/33] Built SailTinyArmUser.Flow (872ms)
 warning: SailTinyArmUser/Flow.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
-⚠ [26/33] Built SailTinyArmUser.Arith (950ms)
+⚠ [26/33] Built SailTinyArmUser.Arith (914ms)
 warning: SailTinyArmUser/Arith.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
-⚠ [27/33] Built SailTinyArmUser.Registers (1.0s)
+⚠ [27/33] Built SailTinyArmUser.Registers (983ms)
 warning: SailTinyArmUser/Registers.lean:28:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
-⚠ [28/33] Built SailTinyArmUser.Interface (1000ms)
+⚠ [28/33] Built SailTinyArmUser.Interface (992ms)
 warning: SailTinyArmUser/Interface.lean:31:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
@@ -70,7 +70,7 @@ Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
 warning: SailTinyArmUser/TinyArm.lean:33:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
-⚠ [32/33] Built SailTinyArmUser (984ms)
+⚠ [32/33] Built SailTinyArmUser (968ms)
 warning: SailTinyArmUser.lean:44:5: Ambiguous namespace `cond`: it is interpreted as `_root_.SailTinyArmUser.cond` because this `open` occurs inside `namespace SailTinyArmUser.Functions`, while `_root_.cond` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.SailTinyArmUser.cond`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
